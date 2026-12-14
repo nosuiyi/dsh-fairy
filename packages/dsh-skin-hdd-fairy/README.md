@@ -11,8 +11,8 @@ HDD 启动动画、会呼吸并周期性"撕裂"的矢量徽记、按小时问�
 
 | 项 | 要求 / 实测范围 |
 |---|---|
-| DSH | 桌面版 **0.2.1-rc.3**（本包 `skin.json#dshCompatibility` = `0.2.1rc3`）。版本不匹配时**预期**是皮肤整块不生效而不是报错（未实测，只测过这一版） |
-| 平台 | 实测 **Windows x64**（Electron 44.7 · Chromium 152）；macOS / Linux 未实测，代码里只留了 `open` / `xdg-open` 分支 |
+| DSH | 桌面版 **0.3.0-rc.2**（本包 `skin.json#dshCompatibility` = `0.3.0rc2`，`package.json#peerDependencies` 声明 `@deepseek-ai/dsh` 为 `^0.3.0-rc.2`）。版本不在声明范围内时宿主会以 `incompatible-version` 拒绝加载本插件；仍在使用 0.2.x 的请装回 0.3.2 的皮肤版本 |
+| 平台 | 实测 **Windows x64**（DSH 0.3.0-rc.2 内 Electron 44.11.5 · Chromium 152）；macOS / Linux 未实测，代码里只留了 `open` / `xdg-open` 分支 |
 | 管理器 | Skin Manager 负责发现与互斥切换：启用本皮肤会停用其他皮肤 |
 | 素材 | 不必准备。完全不放素材也能装、能用：默认不播开屏，直接进界面 |
 
@@ -351,7 +351,7 @@ status-idle source: api-session  ← 另一条重复翻转被吃掉
 
 - `skin.json` 必须能被 `require.resolve('<包名>/skin.json')` 找到 → `package.json#exports` 里要有 `./skin.json`；
 - `package` 字段必须等于真实包名；`bodyAttr` 必须匹配 `^data-[a-z0-9_.:-]+$`（本包用 `data-dsh-hdd-fairy`，写在 `<body>` 上）；
-- `dshCompatibility` 必须匹配 `^\d+\.\d+\.\d+rc\d+$`，本机 DSH 为 `0.2.1-rc.3` → 写 `0.2.1rc3`；
+- `dshCompatibility` 必须匹配 `^\d+\.\d+\.\d+rc\d+$`，本机 DSH 为 `0.3.0-rc.2` → 写 `0.3.0rc2`；
 - bundle 行 id 必须等于 `wiring.id`（`ui-skin-hdd-fairy`）；**不要**手写管理器那个 `dsh-skin managed` 区段，它归管理器所有；
 - 所有样式以 `body[data-dsh-hdd-fairy]` / `html:has(> body[data-dsh-hdd-fairy])` 开头。**绝不要**把属性选择器写成裸的 `[data-…]`——它会连 `<html>` 一起匹配，把整个应用压成窄列（见仓库 `docs/findings-2026-10-28-narrow-window.md`）。
 
@@ -367,7 +367,7 @@ status-idle source: api-session  ← 另一条重复翻转被吃掉
 1. 扫 DOM：找带 `<任意前缀>_<suffix>` 的元素；
 2. 扫 `document.styleSheets` 的 `cssRules`（conversation 等 bundle 把 CSS 注进去）；
 3. 扫 `<style>` 的 `textContent`；
-4. 都没找到 → 落到 `FALLBACK_PREFIXES` 常量（当前是 0.2.1-rc.3 实测值）。
+4. 都没找到 → 落到 `FALLBACK_PREFIXES` 常量（当前是 0.3.0-rc.2 实测值，与 0.2.1-rc.3 相同）。
 
 **解析会跑两次**：`apply` 时那一次几乎必然落到常量（这时壳子还没挂载、样式表还没注入），所以挂载后还会每 500ms 重试一次（最多 24 次），一旦拿到 `live` 且与常量不同，就**原地替换样式表内容**——这才是"换版本也能自适应"真正生效的地方。
 

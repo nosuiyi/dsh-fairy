@@ -2,6 +2,21 @@
 
 本文件记录 `dsh-skin-hdd-fairy` 的对外变更。格式参考 Keep a Changelog，版本语义参考 semver。
 
+## 未发布
+
+### 适配
+
+- **适配 DSH 0.3.0-rc.2**：`skin.json#dshCompatibility` 更新为 `0.3.0rc2`；
+  `package.json#peerDependencies` 增加 `@deepseek-ai/dsh: ^0.3.0-rc.2`，版本不匹配时由宿主按
+  `incompatible-version` 拒绝加载，不再默默运行。
+- **`conversation.hero.brand.mark` 不再传 `className`**（DSH 0.2.3-alpha.2 起）：首屏徽记只读取
+  `size`，颜色与动效走本包自己的 `[data-hdd-hero-mark]` 样式。
+- **主题变量更名**：DSH 0.3.0-rc.2 移除了 `--dsw-specific-sidebar-nav-item-hover`，交互行改用
+  `--dsw-alias-interactive-bg-hover` / `--dsw-alias-interactive-bg-active`，本包同时覆盖新变量
+  （旧变量保留给更早的 DSH）；悬停/选中蓝阶与之前一致。
+- **面板纹理哈希类名未变**：`tools/scan-skin-classes.mjs` 在 0.3.0-rc.2 上扫出的前缀仍是
+  `mP3x-q` / `an3WzG`；`/hdd/*` 路由、`agent/status` 等事件与各 slot 名均在 0.3.0-rc.2 上复核可用。
+
 ## 0.3.2 — 2026-11-09
 
 ### 修复

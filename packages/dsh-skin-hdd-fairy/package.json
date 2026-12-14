@@ -25,6 +25,9 @@
       "platform": "web"
     }
   },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": "^0.3.0-rc.2"
+  },
   "keywords": [
     "dsh",
     "dsh-bundle",

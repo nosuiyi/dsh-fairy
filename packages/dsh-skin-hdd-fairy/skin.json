@@ -10,7 +10,7 @@
   "tags": ["hdd", "boot", "vector", "dark"],
   "accent": "#3b6ef0",
   "bodyAttr": "data-dsh-hdd-fairy",
-  "dshCompatibility": "0.2.1rc3",
+  "dshCompatibility": "0.3.0rc2",
   "package": "dsh-skin-hdd-fairy",
   "wiring": {
     "id": "ui-skin-hdd-fairy",

@@ -267,7 +267,7 @@ window.__ModuleLoader__.load({
      *   1. scan the DOM for an element carrying `<prefix>_<suffix>`;
      *   2. scan `document.styleSheets` rules (the conversation bundle injects them);
      *   3. scan `<style>` text;
-     *   4. fall back to the prefixes measured on 0.2.1-rc.3.
+     *   4. fall back to the prefixes measured on 0.3.0-rc.2.
      *
      * Step 4 is why a re-hash never breaks the skin: worst case it degrades to the
      * palette-only look, and the log line `skin-classes` says which suffix was not
@@ -275,7 +275,7 @@ window.__ModuleLoader__.load({
      */
     const SKIN_SUFFIXES = ['frame', 'centerCol', 'rightbarCol', 'root', 'composerSeat', 'scrollBody', 'embeddedBody']
 
-    /** Measured on DSH 0.2.1-rc.3 (see tools/scan-skin-classes.mjs). */
+    /** Measured on DSH 0.3.0-rc.2 (unchanged since 0.2.1-rc.3; see tools/scan-skin-classes.mjs). */
     const FALLBACK_PREFIXES = {
       'mP3x-q': ['frame', 'centerCol', 'rightbarCol'],
       'an3WzG': ['root', 'composerSeat', 'scrollBody', 'embeddedBody'],
@@ -846,11 +846,15 @@ window.__ModuleLoader__.load({
       '  --dsw-alias-label-secondary: #a8bac9 !important;',
       '  --dsw-alias-state-idle-primary: #7f93a5 !important;',
       /* The sidebar fill goes transparent so the substrate reads through it; the
-         nav states take the reference's blue steps. */
+         nav states take the reference's blue steps. DSH 0.3.0-rc.2 removed
+         `--dsw-specific-sidebar-nav-item-hover`; interactive rows now paint hover /
+         active through the shared aliases, so both spellings are set here. */
       '  --dsw-specific-sidebar-fill: transparent !important;',
       '  --dsw-specific-sidebar-nav-item-hover: #0e243d !important;',
       '  --dsw-specific-sidebar-nav-item-active: #143553 !important;',
       '  --dsw-specific-sidebar-nav-item-active-accent: #267fc4 !important;',
+      '  --dsw-alias-interactive-bg-hover: #0e243d !important;',
+      '  --dsw-alias-interactive-bg-active: #143553 !important;',
       '  --dsw-specific-input-major: #0a1c30 !important;',
       '  --dsw-specific-menu: #0e243d !important;',
       '  --dsw-specific-selector: #0e243d !important;',
@@ -1493,7 +1497,9 @@ window.__ModuleLoader__.load({
       ])
     }
 
-    /** The hero seat asks for a square edge; it sits inline before the headline. */
+    /** The hero seat asks for a square edge; it sits inline before the headline.
+     *  DSH 0.2.3-alpha.2 dropped the owner-supplied `className` from this seat; the
+     *  component styles itself through `[data-hdd-hero-mark]` only. */
     function HeroBrandMark(props) {
       const edge = props !== null && props !== undefined && typeof props.size === 'number' && Number.isFinite(props.size)
         ? Math.max(16, Math.min(160, Math.round(props.size)))
@@ -1501,7 +1507,6 @@ window.__ModuleLoader__.load({
       return h('div', {
         'data-hdd-hero-mark': 'true',
         'aria-hidden': 'true',
-        className: props !== null && props !== undefined ? props.className : undefined,
         style: { width: `${edge}px`, height: `${edge}px` },
         dangerouslySetInnerHTML: { __html: fairyMarkup({ size: '100%', full: false }) },
       })
