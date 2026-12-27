@@ -267,7 +267,7 @@ window.__ModuleLoader__.load({
      *   1. scan the DOM for an element carrying `<prefix>_<suffix>`;
      *   2. scan `document.styleSheets` rules (the conversation bundle injects them);
      *   3. scan `<style>` text;
-     *   4. fall back to the prefixes measured on 0.3.0-rc.2.
+     *   4. fall back to the prefixes measured on 0.4.0-rc.1.
      *
      * Step 4 is why a re-hash never breaks the skin: worst case it degrades to the
      * palette-only look, and the log line `skin-classes` says which suffix was not
@@ -275,7 +275,7 @@ window.__ModuleLoader__.load({
      */
     const SKIN_SUFFIXES = ['frame', 'centerCol', 'rightbarCol', 'root', 'composerSeat', 'scrollBody', 'embeddedBody']
 
-    /** Measured on DSH 0.3.0-rc.2 (unchanged since 0.2.1-rc.3; see tools/scan-skin-classes.mjs). */
+    /** Measured on DSH 0.4.0-rc.1 (unchanged since 0.2.1-rc.3; see tools/scan-skin-classes.mjs). */
     const FALLBACK_PREFIXES = {
       'mP3x-q': ['frame', 'centerCol', 'rightbarCol'],
       'an3WzG': ['root', 'composerSeat', 'scrollBody', 'embeddedBody'],

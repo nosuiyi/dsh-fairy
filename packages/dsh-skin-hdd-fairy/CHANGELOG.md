@@ -2,6 +2,19 @@
 
 本文件记录 `dsh-skin-hdd-fairy` 的对外变更。格式参考 Keep a Changelog，版本语义参考 semver。
 
+## 0.5.0 — 2026-12-27
+
+### 适配
+
+- **适配 DSH 0.4.0-rc.1**：`skin.json#dshCompatibility` 更新为 `0.4.0rc1`；
+  `package.json#peerDependencies` 改为 `@deepseek-ai/dsh: ^0.4.0-rc.1`。旧的 `^0.3.0-rc.2`
+  在 0.4.0-rc.1 上会被宿主按 `incompatible-version` 跳过（升级后皮肤整块不生效的原因就是这条声明）。
+- **复核通过、无需改代码**：`tools/scan-skin-classes.mjs` 在 0.4.0-rc.1 上扫出的面板类名前缀仍是
+  `mP3x-q` / `an3WzG`；调色板覆盖的 `--dsw-*` 变量全部仍在（`--dsw-alias-interactive-bg-hover` /
+  `-active` 等交互变量沿用）；客户端用到的 slot（`sidebar.footer.action`、`sidebar.brand.mark/name`、
+  `conversation.hero.brand.mark`、`settings.section`）、`__DSH_DIRECTORY_PICKER__.pick()` 与
+  `agent/status`、`api-session/added`、`api-session/status` 事件签名均未变。
+
 ## 0.4.0 — 2026-12-15
 
 ### 适配
